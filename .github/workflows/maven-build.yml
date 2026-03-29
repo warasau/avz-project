@@ -2,9 +2,9 @@ name: Java CI with Maven and HTTPS
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "*" ]
   pull_request:
-    branches: [ "master" ]
+    branches: [ "*" ]
 
 jobs:
   build:
@@ -49,6 +49,11 @@ jobs:
           ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
           JWT_KEY: ${{ secrets.JWT_KEY }}
+          ADMIN_NAME: ${{ secrets.ADMIN_NAME }}
+          PRIVATE_KEY_PATH: ${{ secrets.PRIVATE_KEY_PATH }}
+          PUBLIC_KEY_PATH: ${{ secrets.PUBLIC_KEY_PATH }}
+          SIGNATURE_PRIVATE_KEY: ${{ secrets.SIGNATURE_PRIVATE_KEY }}
+          SIGNATURE_PUBLIC_KEY: ${{ secrets.SIGNATURE_PUBLIC_KEY }}
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
