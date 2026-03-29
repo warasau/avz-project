@@ -9,7 +9,7 @@ A secure Spring Boot backend service for an antivirus solution. The system provi
 Based on the provided architecture diagram, the system consists of several microservices:
 - [x] Authorization Service - JWT-based authentication with access/refresh tokens and role-based access control
 - [x] Device Licensing Service - Device binding, usage limits, and license validation
-- [ ] Signature Management - Signature upload, publication, and revocation
+- [x] Signature Management - Signature upload, publication, and revocation
 - [ ] Update Service - Manifest management and database versioning
 - [ ] Audit Service - Event logging for user actions
 - [ ] S3 Integration - Pre-signed URL generation for secure file downloads
@@ -52,7 +52,7 @@ The application will be available at https://localhost:8081.
 
 ## API Endpoints
 
-### lab 1 - 2
+### lab 1 - 3
 #### System Information
 Method	| Endpoint | Description                    |
 --------|----------| -------------------------------|
@@ -135,8 +135,9 @@ GET     | /api/admin/devices      | Get all devices             |
 DELETE	| /api/admin/devices/{id} | Delete a device             |
 
 #### Client api
-Method	| Endpoint	                    | Description                     |
---------|-------------------------------|---------------------------------|
-POST    | /api/client/licenses/activate | Activate a license for a device |
-POST	| /api/client/licenses/renew    | Renew an existing license       |
-POST	| /api/client/licenses/check    | Check license status            |
+Method	| Endpoint	                          | Description                    |
+--------|------------------------------------|---------------------------------|
+POST    | /api/client/licenses/activate      | Activate a license for a device |
+POST	| /api/client/licenses/renew         | Renew an existing license       |
+POST	| /api/client/licenses/check         | Check license status            |
+POST	| /api/client/licenses/verify-ticket | Check ticket signature          |

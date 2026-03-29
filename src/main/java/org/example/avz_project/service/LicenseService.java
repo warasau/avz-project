@@ -22,6 +22,7 @@ public class LicenseService {
     private final LicenseTypeRepository licenseTypeRepository;
     private final UserRepository userRepository;
     private final LicenseHistoryRepository historyRepository;
+    private final org.example.avz_project.signature.SigningService signingService;
 
     private static final SecureRandom secureRandom = new SecureRandom();
 
@@ -34,7 +35,7 @@ public class LicenseService {
 
         User owner = userRepository.findById(request.getOwnerId()).orElseThrow(() -> new IllegalArgumentException("Error: Owner user not found"));
         if (!owner.isEnabled() || owner.isDeleted()) throw new IllegalStateException("Error: Owner user is blocked or deleted.");
-        User creator = userRepository.findByUsername(creatorUsername)                .orElseThrow(() -> new IllegalArgumentException("Error: Creator user not found"));
+        User creator = userRepository.findByUsername(creatorUsername).orElseThrow(() -> new IllegalArgumentException("Error: Creator user not found"));
 
         License license = new License();
         license.setCode(generateUniqueCode());
@@ -111,7 +112,7 @@ public class LicenseService {
                 .isBlocked(license.isBlocked())
                 .build();
 
-        return new TicketResponse(ticket, "SIGNATURE_STUB_" + ticket.hashCode());
+        return buildSignedTicketResponse(ticket);
     }
 
     @Transactional(readOnly = true)
@@ -134,7 +135,7 @@ public class LicenseService {
                 .isBlocked(license.isBlocked())
                 .build();
 
-        return new TicketResponse(ticket, "SIGNATURE_STUB_" + ticket.hashCode());
+        return buildSignedTicketResponse(ticket);
     }
 
     @Transactional
@@ -177,7 +178,7 @@ public class LicenseService {
                 .isBlocked(savedLicense.isBlocked())
                 .build();
 
-        return new TicketResponse(ticket, "SIGNATURE_STUB_" + ticket.hashCode());
+        return buildSignedTicketResponse(ticket);
     }
 
     @Transactional
@@ -226,6 +227,11 @@ public class LicenseService {
 
             if (licenseRepository.findByCode(code).isEmpty()) { return code; }
         }
+    }
+
+    private TicketResponse buildSignedTicketResponse(Ticket ticket) {
+        String ticketSignature = signingService.signPayload(ticket);
+        return new TicketResponse(ticket, ticketSignature);
     }
 
     public LicenseResponseDto mapToDto(License license) {
