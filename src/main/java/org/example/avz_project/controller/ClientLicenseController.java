@@ -6,10 +6,12 @@ import org.example.avz_project.dto.LicenseActivateRequest;
 import org.example.avz_project.dto.LicenseRequest;
 import org.example.avz_project.dto.TicketResponse;
 import org.example.avz_project.service.LicenseService;
+import org.example.avz_project.signature.SigningService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/client/licenses")
@@ -17,6 +19,7 @@ import java.security.Principal;
 public class ClientLicenseController {
 
     private final LicenseService licenseService;
+    private final SigningService signingService;
 
     @PostMapping("/activate")
     public ResponseEntity<TicketResponse> activateLicense(@Valid @RequestBody LicenseActivateRequest request, Principal principal) {
@@ -31,5 +34,13 @@ public class ClientLicenseController {
     @PostMapping("/check")
     public ResponseEntity<TicketResponse> checkLicense(@Valid @RequestBody LicenseRequest request) {
         return ResponseEntity.ok(licenseService.checkLicense(request));
+    }
+
+    @PostMapping("/verify-ticket")
+    public ResponseEntity<?> verifyTicket(@RequestBody TicketResponse response) {
+        boolean isValid = signingService.verifyPayload(response.getTicket(), response.getSignature());
+
+        if (isValid) return ResponseEntity.ok(Map.of("valid", true));
+        else return ResponseEntity.status(400).body(Map.of("valid", false));
     }
 }
