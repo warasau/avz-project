@@ -8,5 +8,5 @@ import lombok.Data;
 public class TicketResponse {
     private Ticket ticket;
 
-    private String signature; // tmp, lab-3
+    private String signature;
 }
