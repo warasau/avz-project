@@ -2,11 +2,11 @@ package org.example.avz_project.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.example.avz_project.dto.LicenseActivateRequest;
-import org.example.avz_project.dto.LicenseRequest;
+import org.example.avz_project.dto.license.LicenseActivateRequest;
+import org.example.avz_project.dto.license.LicenseRequest;
 import org.example.avz_project.dto.TicketResponse;
 import org.example.avz_project.service.LicenseService;
-import org.example.avz_project.signature.SigningService;
+import org.example.avz_project.service.SigningService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

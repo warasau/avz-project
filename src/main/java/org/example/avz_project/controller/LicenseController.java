@@ -1,9 +1,9 @@
 package org.example.avz_project.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.example.avz_project.dto.LicenseCreateRequest;
-import org.example.avz_project.dto.LicenseResponseDto;
-import org.example.avz_project.dto.LicenseUpdateRequest;
+import org.example.avz_project.dto.license.LicenseCreateRequest;
+import org.example.avz_project.dto.license.LicenseResponseDto;
+import org.example.avz_project.dto.license.LicenseUpdateRequest;
 import org.example.avz_project.repository.LicenseRepository;
 import org.example.avz_project.service.LicenseService;
 import org.springframework.http.ResponseEntity;

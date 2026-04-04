@@ -134,10 +134,23 @@ Method	| Endpoint	              | Description                 |
 GET     | /api/admin/devices      | Get all devices             |
 DELETE	| /api/admin/devices/{id} | Delete a device             |
 
+`with signatures`
+
+ Method  | Endpoint                          | Description                                               |
+---------|-----------------------------------|-----------------------------------------------------------|
+ GET     | /api/admin/signature/{id}/history | View all previous versions of the signature               |
+ GET     | /api/admin/signature/{id}/audit   | View audit trail (who changed what and when)              |
+ PUT     | /api/admin/signature/{id}         | Update existing signature (saves previous to history)     |
+ POST    | /api/admin/signature              | Add a new malware signature (generates digital signature) |
+ DELETE  | /api/admin/signature/{id}         | Logically delete signature (status DELETED)               |
+
 #### Client api
-Method	| Endpoint	                          | Description                    |
---------|------------------------------------|---------------------------------|
-POST    | /api/client/licenses/activate      | Activate a license for a device |
-POST	| /api/client/licenses/renew         | Renew an existing license       |
-POST	| /api/client/licenses/check         | Check license status            |
-POST	| /api/client/licenses/verify-ticket | Check ticket signature          |
+ Method	| Endpoint	                         | Description                                           |
+--------|------------------------------------|-------------------------------------------------------|
+ GET    | /api/client/signature              | Get full database of ACTUAL signatures                |
+ GET    | /api/client/signature/increment    | Get signatures changed since timestamp (?since=...)   |
+ POST   | /api/client/signature/by-ids       | Get specific signatures by providing a list of UUIDs  |
+ POST   | /api/client/licenses/activate      | Activate a license for a device                       |
+ POST   | /api/client/licenses/renew         | Renew an existing license                             |
+ POST   | /api/client/licenses/check         | Check license status                                  |
+ POST   | /api/client/licenses/verify-ticket | Check ticket signature                                |

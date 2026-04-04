@@ -3,6 +3,7 @@ package org.example.avz_project.service;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.codec.binary.Base32;
 import org.example.avz_project.dto.*;
+import org.example.avz_project.dto.license.*;
 import org.example.avz_project.model.*;
 import org.example.avz_project.repository.*;
 import org.springframework.stereotype.Service;
@@ -22,7 +23,7 @@ public class LicenseService {
     private final LicenseTypeRepository licenseTypeRepository;
     private final UserRepository userRepository;
     private final LicenseHistoryRepository historyRepository;
-    private final org.example.avz_project.signature.SigningService signingService;
+    private final SigningService signingService;
 
     private static final SecureRandom secureRandom = new SecureRandom();
 

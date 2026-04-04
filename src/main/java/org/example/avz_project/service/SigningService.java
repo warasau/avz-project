@@ -1,6 +1,7 @@
-package org.example.avz_project.signature;
+package org.example.avz_project.service;
 
 import org.apache.tomcat.Jar;
+import org.example.avz_project.config.SignatureKeyProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 

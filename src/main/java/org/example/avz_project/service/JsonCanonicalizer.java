@@ -1,4 +1,4 @@
-package org.example.avz_project.signature;
+package org.example.avz_project.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

@@ -1,4 +1,4 @@
-package org.example.avz_project.dto;
+package org.example.avz_project.dto.license;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
