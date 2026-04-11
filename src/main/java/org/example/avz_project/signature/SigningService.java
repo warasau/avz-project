@@ -1,5 +1,6 @@
 package org.example.avz_project.signature;
 
+import org.apache.tomcat.Jar;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -10,19 +11,19 @@ import java.util.Base64;
 public class SigningService {
 
     private final SignatureKeyProvider keyProvider;
-    private final CanonicalizationService canonicalizationService;
+    private final JsonCanonicalizer jsonCanonicalizer;
 
     @Value("${signature.algorithm:SHA256withRSA}")
     private String signatureAlgorithm;
 
-    public SigningService(SignatureKeyProvider keyProvider, CanonicalizationService canonicalizationService) {
+    public SigningService(SignatureKeyProvider keyProvider, JsonCanonicalizer jsonCanonicalizer) {
         this.keyProvider = keyProvider;
-        this.canonicalizationService = canonicalizationService;
+        this.jsonCanonicalizer = jsonCanonicalizer;
     }
 
     public String signPayload(Object payload) {
         try {
-            byte[] canonicalBytes = canonicalizationService.canonicalize(payload);
+            byte[] canonicalBytes = jsonCanonicalizer.canonicalize(payload);
 
             Signature signature = Signature.getInstance(signatureAlgorithm);
             signature.initSign(keyProvider.getPrivateKey());
@@ -39,7 +40,7 @@ public class SigningService {
 
     public boolean verifyPayload(Object payload, String base64Signature) {
         try {
-            byte[] canonicalBytes = canonicalizationService.canonicalize(payload);
+            byte[] canonicalBytes = jsonCanonicalizer.canonicalize(payload);
             byte[] signatureBytes = Base64.getDecoder().decode(base64Signature);
 
             Signature signature = Signature.getInstance(signatureAlgorithm);
