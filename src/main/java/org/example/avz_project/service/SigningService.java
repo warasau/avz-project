@@ -39,6 +39,17 @@ public class SigningService {
         }
     }
 
+    public byte[] signRawBytes(byte[] data) {
+        try {
+            Signature signature = Signature.getInstance(signatureAlgorithm);
+            signature.initSign(keyProvider.getPrivateKey());
+            signature.update(data);
+            return signature.sign();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to sign raw bytes", e);
+        }
+    }
+
     public boolean verifyPayload(Object payload, String base64Signature) {
         try {
             byte[] canonicalBytes = jsonCanonicalizer.canonicalize(payload);
