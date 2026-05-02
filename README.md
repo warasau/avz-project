@@ -8,8 +8,8 @@ A secure Spring Boot backend service for an antivirus solution. The system provi
 
 Based on the provided architecture diagram, the system consists of several microservices:
 - [x] Authorization Service - JWT-based authentication with access/refresh tokens and role-based access control
-- [ ] Device Licensing Service - Device binding, usage limits, and license validation
-- [ ] Signature Management - Signature upload, publication, and revocation
+- [x] Device Licensing Service - Device binding, usage limits, and license validation
+- [x] Signature Management - Signature upload, publication, and revocation
 - [ ] Update Service - Manifest management and database versioning
 - [ ] Audit Service - Event logging for user actions
 - [ ] S3 Integration - Pre-signed URL generation for secure file downloads
@@ -17,12 +17,12 @@ Based on the provided architecture diagram, the system consists of several micro
 ## Technologies Used
 
 * **Java 21**
-* *Maven**
+* **Maven**
 * **Spring Boot 3.5.6**
 * **Spring Security with JWT**
 * **Spring Data JPA (Hibernate)**
 * **PostgreSQL**
-* `- S3 API Compatibility`
+* `S3 API Compatibility`
 * **Docker Compose**
 * **HTTPS/TLS**
 
@@ -50,20 +50,20 @@ Based on the provided architecture diagram, the system consists of several micro
 ```
 The application will be available at https://localhost:8081.
 
-## Endpoints
+## API Endpoints
 
-### lab 1 
+### lab 1 - 3
 #### System Information
-Method	| Endpoint	| Description |
--|-|-|
-GET	| /	| Project information and status |
+Method	| Endpoint | Description                    |
+--------|----------| -------------------------------|
+GET	    | /	       | Project information and status |
 
 #### Authentication (Public)
-Method	| Endpoint	| Description                                |
--|-|--------------------------------------------|
-POST	| /auth/register	| Register a new user                        |
-POST |	/auth/login	| Authenticate and receive JWT tokens        |
-POST	| /auth/refresh | 	Refresh access token using refresh token  |
+Method	| Endpoint	     | Description                               |
+--------|----------------| ------------------------------------------|
+POST	| /auth/register | Register a new user                       |
+POST    | 	/auth/login	 | Authenticate and receive JWT tokens       |
+POST	| /auth/refresh  | Refresh access token using refresh token  |
 
 Login Request:
 ```json
@@ -80,15 +80,77 @@ Login Response:
 }
 ```
 
-#### Admin Operations (Requires ADMIN role)
-Method	| Endpoint	| Description |
--|-|-|
-POST	| /api/admin/users/{id}/status?enabled={boolean} |	Block/unblock user |
-POST	| /api/admin/users/{id}/roles |	Update user roles |
+#### User Operations (Requires USER role)
+Method	| Endpoint	                 | Description             |
+--------|----------------------------|-------------------------|
+GET	    | /api/user/profile          | 	Show user's profile    |
+PUT  	| /api/user/profile          | 	Change user's profile  |
+POST    | /api/user/change-password  | 	Change user's password |
 
-Update Roles Request:
-```json
-{
-"roles": ["list of roles"]
-}
-```
+
+#### Admin Operations (Requires ADMIN role)
+`with users`
+
+Method	| Endpoint	                     | Description             |
+--------|--------------------------------|-------------------------|
+GET 	| /api/admin/users               | 	List all users         |
+GET	    | /api/admin/users/{id}          | 	Show user's profile    |
+PUT	    | /api/admin/users/{id}/profile  | 	Change user's profile  |
+PUT	    | /api/admin/users/{id}/status   | 	Block or delete user   |
+POST    | /api/admin/users/{id}/roles    | 	Update user's roles    |
+POST    | /api/admin/users/{id}/password | 	Change user's password |
+
+`with licenses`
+
+Method	| Endpoint	               | Description                |
+--------|--------------------------|----------------------------|
+GET     | /api/admin/licenses      | Get all licenses           |
+PUT	    | /api/admin/licenses/{id} | Update an existing license |
+POST	| /api/admin/licenses	   | Create a new license       |
+DELETE	| /api/admin/licenses/{id} | Delete a license           |
+
+`with license types`
+
+Method	| Endpoint	                    | Description                    |
+--------|-------------------------------|--------------------------------|
+GET     | /api/admin/license-types      | Get all license types          |
+PUT	    | /api/admin/license-types/{id} | Update an existing license type|
+POST	| /api/admin/license-types	    | Create a new license type      |
+DELETE	| /api/admin/license-types/{id} | Delete a license type          |
+
+`with products`
+
+Method	| Endpoint	               | Description                  |
+--------|--------------------------|------------------------------|
+GET     | /api/admin/products      | Get all products             |
+PUT	    | /api/admin/products/{id} | Update an existing product   |
+POST	| /api/admin/products	   | Create a new product         |
+DELETE	| /api/admin/products/{id} | Delete a product             |
+
+`with devices`
+
+Method	| Endpoint	              | Description                 |
+--------|-------------------------|-----------------------------|
+GET     | /api/admin/devices      | Get all devices             |
+DELETE	| /api/admin/devices/{id} | Delete a device             |
+
+`with signatures`
+
+ Method  | Endpoint                          | Description                                               |
+---------|-----------------------------------|-----------------------------------------------------------|
+ GET     | /api/admin/signature/{id}/history | View all previous versions of the signature               |
+ GET     | /api/admin/signature/{id}/audit   | View audit trail (who changed what and when)              |
+ PUT     | /api/admin/signature/{id}         | Update existing signature (saves previous to history)     |
+ POST    | /api/admin/signature              | Add a new malware signature (generates digital signature) |
+ DELETE  | /api/admin/signature/{id}         | Logically delete signature (status DELETED)               |
+
+#### Client api
+ Method	| Endpoint	                         | Description                                           |
+--------|------------------------------------|-------------------------------------------------------|
+ GET    | /api/client/signature              | Get full database of ACTUAL signatures                |
+ GET    | /api/client/signature/increment    | Get signatures changed since timestamp (?since=...)   |
+ POST   | /api/client/signature/by-ids       | Get specific signatures by providing a list of UUIDs  |
+ POST   | /api/client/licenses/activate      | Activate a license for a device                       |
+ POST   | /api/client/licenses/renew         | Renew an existing license                             |
+ POST   | /api/client/licenses/check         | Check license status                                  |
+ POST   | /api/client/licenses/verify-ticket | Check ticket signature                                |
