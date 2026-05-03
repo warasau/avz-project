@@ -1,10 +1,10 @@
 package org.example.avz_project.controller;
 
 import jakarta.validation.Valid;
-import org.example.avz_project.dto.RoleUpdateRequest;
-import org.example.avz_project.dto.UpdateProfileRequest;
-import org.example.avz_project.dto.UserProfileResponse;
-import org.example.avz_project.dto.UserStatusUpdateRequest;
+import org.example.avz_project.dto.users.RoleUpdateRequest;
+import org.example.avz_project.dto.users.UpdateProfileRequest;
+import org.example.avz_project.dto.users.UserProfileResponse;
+import org.example.avz_project.dto.users.UserStatusUpdateRequest;
 import org.example.avz_project.model.User;
 import org.example.avz_project.service.UserService;
 import org.springframework.http.ResponseEntity;

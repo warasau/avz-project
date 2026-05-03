@@ -1,4 +1,4 @@
-package org.example.avz_project.dto;
+package org.example.avz_project.dto.users;
 
 import jakarta.validation.constraints.Size;
 import lombok.Data;

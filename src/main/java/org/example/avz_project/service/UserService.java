@@ -1,7 +1,7 @@
 package org.example.avz_project.service;
 
-import org.example.avz_project.dto.RegisterRequestDto;
-import org.example.avz_project.dto.UserStatusUpdateRequest;
+import org.example.avz_project.dto.users.RegisterRequestDto;
+import org.example.avz_project.dto.users.UserStatusUpdateRequest;
 import org.example.avz_project.model.Role;
 import org.example.avz_project.model.SessionStatus;
 import org.example.avz_project.model.User;

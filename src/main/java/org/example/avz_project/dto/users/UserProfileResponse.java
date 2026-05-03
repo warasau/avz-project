@@ -1,4 +1,4 @@
-package org.example.avz_project.dto;
+package org.example.avz_project.dto.users;
 
 import lombok.Data;
 import lombok.Builder;

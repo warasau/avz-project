@@ -10,9 +10,9 @@ Based on the provided architecture diagram, the system consists of several micro
 - [x] Authorization Service - JWT-based authentication with access/refresh tokens and role-based access control
 - [x] Device Licensing Service - Device binding, usage limits, and license validation
 - [x] Signature Management - Signature upload, publication, and revocation
-- [ ] Update Service - Manifest management and database versioning
+- [x] Update Service - Manifest management and database versioning
 - [ ] Audit Service - Event logging for user actions
-- [ ] S3 Integration - Pre-signed URL generation for secure file downloads
+- [x] S3 Integration - Pre-signed URL generation for secure file downloads
 
 ## Technologies Used
 
@@ -22,7 +22,7 @@ Based on the provided architecture diagram, the system consists of several micro
 * **Spring Security with JWT**
 * **Spring Data JPA (Hibernate)**
 * **PostgreSQL**
-* `S3 API Compatibility`
+* **S3 API Compatibility**
 * **Docker Compose**
 * **HTTPS/TLS**
 
@@ -52,7 +52,6 @@ The application will be available at https://localhost:8081.
 
 ## API Endpoints
 
-### lab 1 - 3
 #### System Information
 Method	| Endpoint | Description                    |
 --------|----------| -------------------------------|
@@ -136,21 +135,26 @@ DELETE	| /api/admin/devices/{id} | Delete a device             |
 
 `with signatures`
 
- Method  | Endpoint                          | Description                                               |
----------|-----------------------------------|-----------------------------------------------------------|
- GET     | /api/admin/signature/{id}/history | View all previous versions of the signature               |
- GET     | /api/admin/signature/{id}/audit   | View audit trail (who changed what and when)              |
- PUT     | /api/admin/signature/{id}         | Update existing signature (saves previous to history)     |
- POST    | /api/admin/signature              | Add a new malware signature (generates digital signature) |
- DELETE  | /api/admin/signature/{id}         | Logically delete signature (status DELETED)               |
+ Method  | Endpoint                                  | Description                                               |
+---------|-------------------------------------------|-----------------------------------------------------------|
+ GET     | /api/admin/signature/{id}/history         | View all previous versions of the signature               |
+ GET     | /api/admin/signature/{id}/audit           | View audit trail (who changed what and when)              |
+ PUT     | /api/admin/signature/{id}                 | Update existing signature (saves previous to history)     |
+ POST    | /api/admin/signature                      | Add a new malware signature (generates digital signature) |
+POST     | /api/admin/signature-files/upload         | Add a new malware signature from file to the S3 storage   |
+POST     | /api/admin/signature-files/presigned-urls | Create links to get files from the S3 storege             |
+ DELETE  | /api/admin/signature/{id}                 | Logically delete signature (status DELETED)               |
 
 #### Client api
- Method	| Endpoint	                         | Description                                           |
---------|------------------------------------|-------------------------------------------------------|
- GET    | /api/client/signature              | Get full database of ACTUAL signatures                |
- GET    | /api/client/signature/increment    | Get signatures changed since timestamp (?since=...)   |
- POST   | /api/client/signature/by-ids       | Get specific signatures by providing a list of UUIDs  |
- POST   | /api/client/licenses/activate      | Activate a license for a device                       |
- POST   | /api/client/licenses/renew         | Renew an existing license                             |
- POST   | /api/client/licenses/check         | Check license status                                  |
- POST   | /api/client/licenses/verify-ticket | Check ticket signature                                |
+ Method	| Endpoint	                              | Description                                                          |
+--------|-----------------------------------------|-----------------------------------------------------------------------|
+ GET    | /api/client/signature                   | Get full database of ACTUAL signatures                                |
+ GET    | /api/client/signature/increment         | Get signatures changed since timestamp (?since=...)                   |
+ GET    | /api/client/binary-signatures/full      | Get full database of ACTUAL signatures in binary format               |
+ GET    | /api/client/binary-signatures/increment | Get signatures in binary format changed since timestamp (?since=...)  |
+ POST   | /api/client/signature/by-ids            | Get specific signatures by providing a list of UUIDs                  |
+ POST   | /api/client/binary-signatures/by-ids    | Get specific signatures by providing a list of UUIDs in binary format |
+ POST   | /api/client/licenses/activate           | Activate a license for a device                                       |
+ POST   | /api/client/licenses/renew              | Renew an existing license                                             |
+ POST   | /api/client/licenses/check              | Check license status                                                  |
+ POST   | /api/client/licenses/verify-ticket      | Check ticket signature                                                |
