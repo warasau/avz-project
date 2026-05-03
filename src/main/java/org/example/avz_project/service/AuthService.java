@@ -1,8 +1,8 @@
 package org.example.avz_project.service;
 
 import org.example.avz_project.config.JwtTokenProvider;
-import org.example.avz_project.dto.LoginRequest;
-import org.example.avz_project.dto.TokenResponse;
+import org.example.avz_project.dto.users.LoginRequest;
+import org.example.avz_project.dto.users.TokenResponse;
 import org.example.avz_project.model.SessionStatus;
 import org.example.avz_project.model.User;
 import org.example.avz_project.model.UserSession;

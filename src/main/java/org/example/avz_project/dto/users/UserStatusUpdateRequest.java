@@ -1,6 +1,5 @@
-package org.example.avz_project.dto;
+package org.example.avz_project.dto.users;
 
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data

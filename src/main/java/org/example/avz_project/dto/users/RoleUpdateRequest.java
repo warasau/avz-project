@@ -1,4 +1,4 @@
-package org.example.avz_project.dto;
+package org.example.avz_project.dto.users;
 
 import org.example.avz_project.model.Role;
 import java.util.Set;

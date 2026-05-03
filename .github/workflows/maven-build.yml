@@ -25,6 +25,21 @@ jobs:
           --health-timeout 5s
           --health-retries 5
 
+      minio:
+        image: minio/minio:latest
+        env:
+          MINIO_ROOT_USER: ${{ secrets.MINIO_ROOT_USER }}
+          MINIO_ROOT_PASSWORD: ${{ secrets.MINIO_ROOT_PASSWORD }}
+        ports:
+          - 9000:9000
+          - 9001:9001
+        command: server /data --console-address ":9001"
+        options: >-
+          --health-cmd "curl -f http://localhost:9000/minio/health/live || exit 1"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - uses: actions/checkout@v4
 
@@ -34,6 +49,14 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: maven
+
+      - name: Setup MinIO bucket and user
+        run: |
+          docker run --rm --net=host --entrypoint /bin/sh minio/mc -c "\
+          mc alias set myminio http://localhost:9000 ${{ secrets.MINIO_ROOT_USER }} ${{ secrets.MINIO_ROOT_PASSWORD }} && \
+          mc mb myminio/signatures --ignore-existing && \
+          mc admin user add myminio ${{ secrets.MINIO_APP_USER }} ${{ secrets.MINIO_APP_PASSWORD }} && \
+          mc admin policy attach myminio readwrite --user ${{ secrets.MINIO_APP_USER }}"    
 
       - name: Restore Keystore
         run: |
@@ -57,6 +80,8 @@ jobs:
           SIGNATURE_PUBLIC_KEY: ${{ vars.SIGNATURE_PUBLIC_KEY }}
           SIGN_KEYSTORE_PASSWORD: ${{ secrets.SIGN_KEYSTORE_PASSWORD }}
           SIGN_KEY_PASSWORD: ${{ secrets.SIGN_KEY_PASSWORD }}
+          MINIO_APP_USER: ${{ secrets.MINIO_APP_USER }}
+          MINIO_APP_PASSWORD: ${{ secrets.MINIO_APP_PASSWORD }}
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4

@@ -1,6 +1,6 @@
 package org.example.avz_project.controller;
 
-import org.example.avz_project.dto.*;
+import org.example.avz_project.dto.users.*;
 import org.example.avz_project.model.User;
 import org.example.avz_project.service.AuthService;
 import org.example.avz_project.service.UserService;
